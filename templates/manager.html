@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Panel - RBAC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a3a0 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .alert {
+            background: #e3f9f6;
+            border-left: 4px solid #4ecdc4;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #4ecdc4;
+            color: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #4ecdc4;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>👔 Manager Panel</h2>
+        <div class="user-info">
+            <span>{{.Username}}</span>
+            <span class="role-badge">{{.Role}}</span>
+            <a href="/dashboard" class="btn">Dashboard</a>
+            <a href="/logout" class="btn">ออกจากระบบ</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="content">
+            <div class="alert">
+                <strong>📋 Manager Zone</strong><br>
+                คุณสามารถจัดการข้อมูล อนุมัติคำขอ และดูรายงาน
+            </div>
+
+            <h1>📊 Manager Dashboard</h1>
+            <p style="margin: 1rem 0;">จัดการข้อมูลและอนุมัติคำขอต่าง ๆ</p>
+
+            <h2>📝 คำขอที่รอการอนุมัติ</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ผู้ขอ</th>
+                        <th>ประเภท</th>
+                        <th>วันที่</th>
+                        <th>สถานะ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>user</td>
+                        <td>ขอสิทธิ์เข้าถึงเอกสาร</td>
+                        <td>07/11/2025</td>
+                        <td><span style="color: orange;">รออนุมัติ</span></td>
+                    </tr>
+                    <tr>
+                        <td>user</td>
+                        <td>ขอแก้ไขข้อมูล</td>
+                        <td>06/11/2025</td>
+                        <td><span style="color: green;">อนุมัติแล้ว</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>🔓 Manager Permissions</h2>
+            <ul style="margin: 1rem 0; line-height: 2;">
+                <li>✅ อนุมัติคำขอ</li>
+                <li>✅ จัดการข้อมูล</li>
+                <li>✅ ดูรายงาน</li>
+                <li>✅ เข้าถึงหน้า Manager และ User</li>
+                <li>❌ ไม่สามารถเข้าถึงหน้า Admin</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

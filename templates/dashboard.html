@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RBAC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .welcome {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .card a {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .card.disabled {
+            opacity: 0.5;
+        }
+        .card.disabled a {
+            background: #ccc;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .role-admin { background: #ff6b6b; color: white; }
+        .role-manager { background: #4ecdc4; color: white; }
+        .role-user { background: #95e1d3; color: white; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>📊 Dashboard</h2>
+        <div class="user-info">
+            <span>สวัสดี, <strong>{{.Username}}</strong></span>
+            <span class="role-badge role-{{.Role}}">{{.Role}}</span>
+            <a href="/logout" class="logout-btn">ออกจากระบบ</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome">
+            <h1>ยินดีต้อนรับสู่ระบบ RBAC! 🎉</h1>
+            <p>คุณเข้าสู่ระบบด้วยบทบาท: <strong>{{.Role}}</strong></p>
+        </div>
+
+        <div class="cards">
+            <div class="card {{if ne .Role "admin"}}disabled{{end}}">
+                <h3>👑 หน้า Admin</h3>
+                <p>เฉพาะ Admin เท่านั้น</p>
+                <p>จัดการผู้ใช้ทั้งหมด และตั้งค่าระบบ</p>
+                <a href="/admin">เข้าสู่หน้า Admin</a>
+            </div>
+
+            <div class="card {{if and (ne .Role "admin") (ne .Role "manager")}}disabled{{end}}">
+                <h3>👔 หน้า Manager</h3>
+                <p>Admin และ Manager</p>
+                <p>จัดการข้อมูล รายงาน และอนุมัติ</p>
+                <a href="/manager">เข้าสู่หน้า Manager</a>
+            </div>
+
+            <div class="card">
+                <h3>👤 หน้า User</h3>
+                <p>ทุกคนเข้าได้</p>
+                <p>ดูข้อมูลส่วนตัว และอัพเดตโปรไฟล์</p>
+                <a href="/user">เข้าสู่หน้า User</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
